@@ -7,6 +7,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib
-public import HexMatrixMathlib.Hadamard
+public import HexMatrixTheory.Hadamard
 
 /-! Compatibility import for Hadamard's determinant inequality. -/

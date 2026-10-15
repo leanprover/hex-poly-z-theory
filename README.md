@@ -1,4 +1,4 @@
-# hex-poly-z-mathlib
+# hex-poly-z-theory
 
 Part of [`hex`](https://github.com/kim-em/hex-dev), a computer algebra
 library for Lean 4. The aim is fast executable code, fully verified, built
@@ -7,7 +7,7 @@ with spec-driven development.
 This package supplies Mathlib semantics and analytic bounds for its
 computational counterpart,
 [`hex-poly-z`](https://github.com/leanprover/hex-poly-z). It depends on
-`hex-poly-z`, `hex-hensel`, `hex-poly-mathlib`, `hex-mod-arith-mathlib`, and
+`hex-poly-z`, `hex-hensel`, `hex-poly-theory`, `hex-mod-arith-theory`, and
 Mathlib. It identifies `Hex.ZPoly` with `Polynomial ℤ` and provides the proofs
 shared by integer factorization and certified root isolation.
 
@@ -15,15 +15,15 @@ shared by integer factorization and certified root isolation.
 
 ```toml
 [[require]]
-name = "hex-poly-z-mathlib"
-git = "https://github.com/leanprover/hex-poly-z-mathlib.git"
+name = "hex-poly-z-theory"
+git = "https://github.com/leanprover/hex-poly-z-theory.git"
 rev = "main"
 ```
 
 ```lean
-import HexPolyZMathlib
+import HexPolyZTheory
 
-open HexPolyZMathlib
+open HexPolyZTheory
 
 #check equiv
 
@@ -56,7 +56,7 @@ Mathlib-side analytic surface used by root isolation.
 Executable polynomial arithmetic and natural-number coefficient bounds remain
 in `hex-poly-z`; this package provides proofs over `Polynomial ℤ`,
 `Polynomial ℚ`, and `Polynomial ℂ`. See the
-[SPEC](SPEC/hex-poly-z-mathlib.md) for the theorem map.
+[SPEC](SPEC/hex-poly-z-theory.md) for the theorem map.
 
 # Contributing
 

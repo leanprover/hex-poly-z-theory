@@ -26,7 +26,7 @@ guard. Every entry point takes the calling tactic's name for error messages.
 
 public section
 
-namespace HexPolyZMathlib.PolyParse
+namespace HexPolyZTheory.PolyParse
 
 open Lean Meta
 
@@ -145,4 +145,4 @@ meta partial def parsePoly (tactic : String) (isRat : Bool) (fuel : Nat)
           parsePoly tactic isRat (fuel - 1) e' onUnfold
       | none => throwError "{tactic}: unsupported polynomial syntax{indentExpr e}"
 
-end HexPolyZMathlib.PolyParse
+end HexPolyZTheory.PolyParse

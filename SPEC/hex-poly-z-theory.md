@@ -1,4 +1,4 @@
-# hex-poly-z-mathlib (depends on hex-poly-z + hex-poly-mathlib + Mathlib)
+# hex-poly-z-theory (depends on hex-poly-z + hex-poly-theory + Mathlib)
 
 Proves `DensePoly Int ≃+* Polynomial ℤ`, the Mignotte bound, and the
 Mathlib-side analytic polynomial inequalities over `Polynomial ℂ` that
@@ -91,12 +91,12 @@ beyond `ℂ[X]`. If this lands, the `ℤ → ℂ` coercion step becomes cleaner.
 **Robinson-form derivative surface (CLD Φ Mahler bound).**
 
 The analytic input for the BHKS van Hoeij CLD `Φ` coefficient bound belongs in
-`hex-poly-z-mathlib`, not in the Mathlib-free `hex-poly-z` library. It is a
+`hex-poly-z-theory`, not in the Mathlib-free `hex-poly-z` library. It is a
 collection of theorems about roots of complex polynomials that uses Mathlib's
 complex polynomial root and Mahler-measure APIs.
 
 This library owns the Robinson-reflection root-deletion surface in
-`HexPolyZMathlib/RobinsonForm.lean`. The Robinson form keeps roots in the
+`HexPolyZTheory/RobinsonForm.lean`. The Robinson form keeps roots in the
 closed unit disk as `X - C α` and reflects exterior roots to
 `1 - C (conj α) * X`; the derivative is expanded as a sum of root-deletion
 summands whose Mahler measures are individually controlled:
@@ -107,7 +107,7 @@ summands whose Mahler measures are individually controlled:
 - The per-summand Mahler-measure bound
   `Polynomial.mahlerMeasure_rootDeletionDerivativeSummand_le`.
 
-`HexBerlekampZassenhausMathlib/CLDColumnBound.lean` consumes this surface to
+`HexBerlekampZassenhausTheory/CLDColumnBound.lean` consumes this surface to
 discharge the `hphi_mahler` hypothesis of `abs_phi_coeff_le`, the replacement
 analytic obligation for the BHKS CLD `Φ` Mahler-measure bound.
 
@@ -119,14 +119,14 @@ discharged here.
 **Shared root-separation foundations.** The generic parts of the Mahler
 root-separation development live here once for both roots companions:
 
-- `HexPolyZMathlib/Squarefree.lean` identifies the executable rational-gcd
+- `HexPolyZTheory/Squarefree.lean` identifies the executable rational-gcd
   test with squarefreeness of the rational cast, for nonzero inputs.
-- `HexPolyZMathlib/Discriminant.lean` proves the root-product form of
+- `HexPolyZTheory/Discriminant.lean` proves the root-product form of
   `Polynomial.discr`, its nonvanishing for separable polynomials, base-change
   compatibility, and the integer lower bound `1 ≤ |discr f|`.
-- `HexPolyZMathlib/Hadamard.lean` proves the sharp column-norm determinant
+- `HexPolyZTheory/Hadamard.lean` proves the sharp column-norm determinant
   inequality `Matrix.norm_det_le_prod_norm_column` over an `RCLike` field.
-- `HexPolyZMathlib/MahlerSeparation.lean` proves the generic complex
+- `HexPolyZTheory/MahlerSeparation.lean` proves the generic complex
   Vandermonde column bounds and identifies the discriminant root product with
   the squared Vandermonde norm. Its separable theorem supplies the sharp
   discriminant argument; `one_le_mahlerDist` extends the public separation

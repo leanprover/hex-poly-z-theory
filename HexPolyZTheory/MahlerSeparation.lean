@@ -7,8 +7,8 @@ Authors: Kim Morrison
 module
 
 public import Mathlib
-public import HexPolyZMathlib.Discriminant
-public import HexPolyZMathlib.Hadamard
+public import HexPolyZTheory.Discriminant
+public import HexPolyZTheory.Hadamard
 
 public section
 
@@ -27,7 +27,7 @@ the corresponding roots companions.
 
 open Polynomial Finset Matrix
 
-namespace HexPolyZMathlib
+namespace HexPolyZTheory
 
 noncomputable section
 
@@ -600,4 +600,4 @@ theorem one_le_mahlerDist (p : ℤ[X]) (hp : p ≠ 0) {z₁ z₂ : ℂ}
 
 end
 
-end HexPolyZMathlib
+end HexPolyZTheory

@@ -7,8 +7,8 @@ Authors: Kim Morrison
 module
 
 public import Mathlib
-public import HexPolyMathlib.Euclid
-public import HexPolyZMathlib.PolynomialEquivalence
+public import HexPolyTheory.Euclid
+public import HexPolyZTheory.PolynomialEquivalence
 
 public section
 
@@ -21,7 +21,7 @@ about the rational cast: integral-polynomial squarefreeness additionally sees
 square factors in the content.
 -/
 
-namespace HexPolyZMathlib
+namespace HexPolyZTheory
 
 open Polynomial
 
@@ -31,8 +31,8 @@ noncomputable section
 Mathlib image has natural degree zero. -/
 theorem size_le_one_iff_natDegree_eq_zero {R : Type*} [Semiring R] [DecidableEq R]
     (g : Hex.DensePoly R) :
-    g.size ≤ 1 ↔ (HexPolyMathlib.toPolynomial g).natDegree = 0 := by
-  rw [HexPolyMathlib.natDegree_toPolynomial]
+    g.size ≤ 1 ↔ (HexPolyTheory.toPolynomial g).natDegree = 0 := by
+  rw [HexPolyTheory.natDegree_toPolynomial]
   by_cases h : g.size = 0
   · unfold Hex.DensePoly.natDegree
     rw [(Hex.DensePoly.degree?_eq_none_iff g).mpr h]
@@ -51,7 +51,7 @@ coefficients. -/
 /-- Evaluation of the rational cast is the degree-indexed coefficient sum. -/
 theorem eval_toPolyℚ (p : Hex.ZPoly) (x : ℚ) :
     (toPolyℚ p).eval x = ∑ i ∈ Finset.range p.size, (p.coeff i : ℚ) * x ^ i := by
-  rw [toPolyℚ, Polynomial.eval_map, HexPolyMathlib.eval₂_toPolynomial]
+  rw [toPolyℚ, Polynomial.eval_map, HexPolyTheory.eval₂_toPolynomial]
   simp
 
 /-- The rational cast of a nonzero executable polynomial is nonzero. -/
@@ -68,14 +68,14 @@ theorem squareFreeRat_iff (f : Hex.ZPoly) (hf : f ≠ 0) :
   unfold Hex.ZPoly.SquareFreeRat
   set a := Hex.ZPoly.toRatPoly f with ha
   set a' := Hex.DensePoly.derivative a with ha'
-  have hPa : HexPolyMathlib.toPolynomial a = toPolyℚ f :=
+  have hPa : HexPolyTheory.toPolynomial a = toPolyℚ f :=
     toPolynomial_toRatPoly f
-  have hPa' : HexPolyMathlib.toPolynomial a' = derivative (toPolyℚ f) := by
-    rw [ha', HexPolyMathlib.toPolynomial_derivative, hPa]
+  have hPa' : HexPolyTheory.toPolynomial a' = derivative (toPolyℚ f) := by
+    rw [ha', HexPolyTheory.toPolynomial_derivative, hPa]
   have hP0 : toPolyℚ f ≠ 0 := toPolyℚ_ne_zero hf
   rw [size_le_one_iff_natDegree_eq_zero]
-  have hassoc := HexPolyMathlib.toPolynomial_gcd_associated a a'
-  have hdeg : (HexPolyMathlib.toPolynomial (Hex.DensePoly.gcd a a')).natDegree
+  have hassoc := HexPolyTheory.toPolynomial_gcd_associated a a'
+  have hdeg : (HexPolyTheory.toPolynomial (Hex.DensePoly.gcd a a')).natDegree
       = (EuclideanDomain.gcd (toPolyℚ f) (derivative (toPolyℚ f))).natDegree := by
     have h := Polynomial.natDegree_eq_of_degree_eq
       (Polynomial.degree_eq_degree_of_associated hassoc)
@@ -98,10 +98,10 @@ private theorem repeatedPart_dvd_derivative_complex (f : Hex.ZPoly) :
       derivative ((toPolynomial (Hex.ZPoly.primitivePart f)).map
         (Int.castRingHom ℂ)) := by
   rcases Hex.ZPoly.toRatPoly_repeatedPart_dvd_derivative f with ⟨q, hq⟩
-  refine ⟨(HexPolyMathlib.toPolynomial q).map (algebraMap ℚ ℂ), ?_⟩
-  have hqPolynomial := congrArg HexPolyMathlib.toPolynomial hq
-  rw [HexPolyMathlib.toPolynomial_mul,
-    HexPolyMathlib.toPolynomial_derivative,
+  refine ⟨(HexPolyTheory.toPolynomial q).map (algebraMap ℚ ℂ), ?_⟩
+  have hqPolynomial := congrArg HexPolyTheory.toPolynomial hq
+  rw [HexPolyTheory.toPolynomial_mul,
+    HexPolyTheory.toPolynomial_derivative,
     toPolynomial_toRatPoly, toPolynomial_toRatPoly] at hqPolynomial
   have hmapped := congrArg
     (fun p : Polynomial ℚ => p.map (algebraMap ℚ ℂ)) hqPolynomial
@@ -145,8 +145,8 @@ theorem isRoot_squareFreeCore {f : Hex.ZPoly} (hf : f ≠ 0) {z : ℂ}
       (Polynomial.map_eq_zero_iff
         (RingHom.injective_int (Int.castRingHom ℂ))).mp (by
           simpa [P] using hzero)
-    apply (HexPolyMathlib.equiv (R := Int)).injective
-    simpa [HexPolyMathlib.equiv_apply] using hpolynomial
+    apply (HexPolyTheory.equiv (R := Int)).injective
+    simpa [HexPolyTheory.equiv_apply] using hpolynomial
   have hrepDvd : R ∣ derivative P := by
     simpa [d, P, R] using repeatedPart_dvd_derivative_complex f
   rcases hrepDvd with ⟨Q, hQ⟩
@@ -158,8 +158,8 @@ theorem isRoot_squareFreeCore {f : Hex.ZPoly} (hf : f ≠ 0) {z : ℂ}
   have hPdvd : P ∣ derivative P * C := by
     rcases hε with rfl | rfl
     · refine ⟨Q, ?_⟩
-      simp only [HexPolyMathlib.toPolynomial_scale,
-        HexPolyMathlib.toPolynomial_mul, Polynomial.map_mul,
+      simp only [HexPolyTheory.toPolynomial_scale,
+        HexPolyTheory.toPolynomial_mul, Polynomial.map_mul,
         Polynomial.C_1, one_mul] at hreassemblyComplex
       change C * R = P at hreassemblyComplex
       rw [hQ]
@@ -167,8 +167,8 @@ theorem isRoot_squareFreeCore {f : Hex.ZPoly} (hf : f ≠ 0) {z : ℂ}
       rw [← hreassemblyComplex]
       ring
     · refine ⟨-Q, ?_⟩
-      simp [HexPolyMathlib.toPolynomial_scale,
-        HexPolyMathlib.toPolynomial_mul] at hreassemblyComplex
+      simp [HexPolyTheory.toPolynomial_scale,
+        HexPolyTheory.toPolynomial_mul] at hreassemblyComplex
       change -(C * R) = P at hreassemblyComplex
       rw [hQ]
       change R * Q * C = P * -Q
@@ -180,4 +180,4 @@ theorem isRoot_squareFreeCore {f : Hex.ZPoly} (hf : f ≠ 0) {z : ℂ}
 
 end
 
-end HexPolyZMathlib
+end HexPolyZTheory

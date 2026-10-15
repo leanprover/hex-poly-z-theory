@@ -6,19 +6,19 @@ Authors: Kim Morrison
 
 module
 
-public import HexPolyZMathlib.PolynomialEquivalence
-public import HexPolyZMathlib.Discriminant
-public import HexPolyZMathlib.Hadamard
-public import HexPolyZMathlib.MahlerSeparation
-public import HexPolyZMathlib.Mignotte
-public import HexPolyZMathlib.PolyParse
-public import HexPolyZMathlib.RobinsonForm
-public import HexPolyZMathlib.Squarefree
+public import HexPolyZTheory.PolynomialEquivalence
+public import HexPolyZTheory.Discriminant
+public import HexPolyZTheory.Hadamard
+public import HexPolyZTheory.MahlerSeparation
+public import HexPolyZTheory.Mignotte
+public import HexPolyZTheory.PolyParse
+public import HexPolyZTheory.RobinsonForm
+public import HexPolyZTheory.Squarefree
 
 public section
 
 /-!
-The `HexPolyZMathlib` library identifies executable integer dense polynomials
+The `HexPolyZTheory` library identifies executable integer dense polynomials
 with Mathlib's `Polynomial ℤ` API.
 
 This library specializes the generic dense-polynomial equivalence to

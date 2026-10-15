@@ -6,9 +6,9 @@ Authors: Kim Morrison
 
 module
 
-public import HexPolyMathlib.PolynomialEquivalence
+public import HexPolyTheory.PolynomialEquivalence
 public import HexHensel.ModularPolynomial
-public import HexModArithMathlib
+public import HexModArithTheory
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.ZMod.Basic
@@ -26,13 +26,13 @@ coefficients so downstream libraries can work directly with the `ZPoly`
 abbreviation and the corresponding `Polynomial ℤ` equivalence.
 -/
 
-namespace HexPolyZMathlib
+namespace HexPolyZTheory
 
 noncomputable section
 
 /-- Interpret an executable integer polynomial as a Mathlib polynomial. -/
 abbrev toPolynomial (p : Hex.ZPoly) : Polynomial ℤ :=
-  HexPolyMathlib.toPolynomial p
+  HexPolyTheory.toPolynomial p
 
 /-- The rational cast of an executable integer polynomial. -/
 abbrev toPolyℚ (p : Hex.ZPoly) : Polynomial ℚ :=
@@ -40,81 +40,81 @@ abbrev toPolyℚ (p : Hex.ZPoly) : Polynomial ℚ :=
 
 /-- Rebuild an executable integer polynomial from a Mathlib polynomial. -/
 abbrev ofPolynomial (p : Polynomial ℤ) : Hex.ZPoly :=
-  HexPolyMathlib.ofPolynomial p
+  HexPolyTheory.ofPolynomial p
 
 /-- Coefficients of the embedded Mathlib polynomial agree with the executable
 coefficients. -/
 @[simp, grind =]
 theorem coeff_toPolynomial (p : Hex.ZPoly) (n : Nat) :
     (toPolynomial p).coeff n = p.coeff n :=
-  HexPolyMathlib.coeff_toPolynomial p n
+  HexPolyTheory.coeff_toPolynomial p n
 
 /-- `ofPolynomial` sends the zero polynomial to the zero `ZPoly`. -/
 @[simp, grind =]
 theorem ofPolynomial_zero :
     ofPolynomial (0 : Polynomial ℤ) = 0 :=
-  HexPolyMathlib.ofPolynomial_zero
+  HexPolyTheory.ofPolynomial_zero
 
 /-- `toPolynomial` sends the zero `ZPoly` to the zero polynomial. -/
 @[simp, grind =]
 theorem toPolynomial_zero :
     toPolynomial (0 : Hex.ZPoly) = 0 :=
-  HexPolyMathlib.toPolynomial_zero
+  HexPolyTheory.toPolynomial_zero
 
 /-- `toPolynomial` sends the executable constant `C c` to Mathlib's `Polynomial.C c`. -/
 @[simp, grind =]
 theorem toPolynomial_C (c : ℤ) :
     toPolynomial (Hex.DensePoly.C c) = Polynomial.C c :=
-  HexPolyMathlib.toPolynomial_C c
+  HexPolyTheory.toPolynomial_C c
 
 /-- `toPolynomial` is additive. -/
 @[simp, grind =]
 theorem toPolynomial_add (p q : Hex.ZPoly) :
     toPolynomial (p + q) = toPolynomial p + toPolynomial q :=
-  HexPolyMathlib.toPolynomial_add p q
+  HexPolyTheory.toPolynomial_add p q
 
 /-- `toPolynomial` is multiplicative. -/
 @[simp, grind =]
 theorem toPolynomial_mul (p q : Hex.ZPoly) :
     toPolynomial (p * q) = toPolynomial p * toPolynomial q :=
-  HexPolyMathlib.toPolynomial_mul p q
+  HexPolyTheory.toPolynomial_mul p q
 
 /-- `toPolynomial` sends the executable `1` to Mathlib's `1`. -/
 @[simp, grind =]
 theorem toPolynomial_one :
     toPolynomial (1 : Hex.ZPoly) = 1 :=
-  HexPolyMathlib.toPolynomial_one
+  HexPolyTheory.toPolynomial_one
 
 /-- `toPolynomial` commutes with negation. -/
 @[simp, grind =]
 theorem toPolynomial_neg (p : Hex.ZPoly) :
     toPolynomial (-p) = -toPolynomial p :=
-  HexPolyMathlib.toPolynomial_neg p
+  HexPolyTheory.toPolynomial_neg p
 
 /-- `toPolynomial` commutes with subtraction. -/
 @[simp, grind =]
 theorem toPolynomial_sub (p q : Hex.ZPoly) :
     toPolynomial (p - q) = toPolynomial p - toPolynomial q :=
-  HexPolyMathlib.toPolynomial_sub p q
+  HexPolyTheory.toPolynomial_sub p q
 
 /-- `toPolynomial` is a left inverse of `ofPolynomial`: embedding a rebuilt
 polynomial recovers it. -/
 @[simp, grind =]
 theorem toPolynomial_ofPolynomial (p : Polynomial ℤ) :
     toPolynomial (ofPolynomial p) = p :=
-  HexPolyMathlib.toPolynomial_ofPolynomial p
+  HexPolyTheory.toPolynomial_ofPolynomial p
 
 /-- `ofPolynomial` is a left inverse of `toPolynomial`: rebuilding an embedded
 `ZPoly` recovers it. -/
 @[simp, grind =]
 theorem ofPolynomial_toPolynomial (p : Hex.ZPoly) :
     ofPolynomial (toPolynomial p) = p :=
-  HexPolyMathlib.ofPolynomial_toPolynomial p
+  HexPolyTheory.ofPolynomial_toPolynomial p
 
 /-- The executable `ZPoly` representation is ring-equivalent to Mathlib
 polynomials over `ℤ`. -/
 abbrev equiv : Hex.ZPoly ≃+* Polynomial ℤ :=
-  HexPolyMathlib.equiv
+  HexPolyTheory.equiv
 
 /-- The ring equivalence acts as `toPolynomial` in the forward direction. -/
 @[simp, grind =]
@@ -154,15 +154,15 @@ the executable `ZMod64 p` coefficients through the `ZMod64`/`ZMod` equivalence.
 -/
 theorem coeff_toZMod_modP_eq_coeff_map_intCast
     (p : Nat) [Hex.ZMod64.Bounds p] (f : Hex.ZPoly) (n : Nat) :
-    HexModArithMathlib.ZMod64.toZMod ((Hex.ZPoly.modP p f).coeff n) =
+    HexModArithTheory.ZMod64.toZMod ((Hex.ZPoly.modP p f).coeff n) =
       ((toPolynomial f).map (Int.castRingHom (ZMod p))).coeff n := by
   rw [Polynomial.coeff_map, Hex.ZPoly.coeff_modP, coeff_toPolynomial]
   change
-    HexModArithMathlib.ZMod64.toZMod
+    HexModArithTheory.ZMod64.toZMod
         (Hex.ZMod64.ofNat p (Hex.ZPoly.intModNat (f.coeff n) p)) =
       ((f.coeff n : ℤ) : ZMod p)
   apply ZMod.val_injective p
-  rw [HexModArithMathlib.ZMod64.val_toZMod, Hex.ZMod64.toNat_ofNat]
+  rw [HexModArithTheory.ZMod64.val_toZMod, Hex.ZMod64.toNat_ofNat]
   apply Int.ofNat.inj
   change ((Hex.ZPoly.intModNat (f.coeff n) p % p : Nat) : ℤ) =
     (((f.coeff n : ℤ) : ZMod p).val : ℤ)
@@ -189,7 +189,7 @@ theorem eq_map_intCast_of_coeff_eq_toZMod_modP
     {q : Polynomial (ZMod p)}
     (hq :
       ∀ n, q.coeff n =
-        HexModArithMathlib.ZMod64.toZMod ((Hex.ZPoly.modP p f).coeff n)) :
+        HexModArithTheory.ZMod64.toZMod ((Hex.ZPoly.modP p f).coeff n)) :
     q = (toPolynomial f).map (Int.castRingHom (ZMod p)) := by
   ext n
   rw [hq, coeff_toZMod_modP_eq_coeff_map_intCast]
@@ -224,11 +224,11 @@ integer through `intModNat`/`ZMod64.ofNat` and then to Mathlib's `ZMod p` via
 -/
 theorem toZMod_ZMod64_ofNat_intModNat_eq_intCast
     (p : Nat) [Hex.ZMod64.Bounds p] (z : ℤ) :
-    HexModArithMathlib.ZMod64.toZMod
+    HexModArithTheory.ZMod64.toZMod
         (Hex.ZMod64.ofNat p (Hex.ZPoly.intModNat z p)) =
       ((z : ℤ) : ZMod p) := by
   apply ZMod.val_injective p
-  rw [HexModArithMathlib.ZMod64.val_toZMod, Hex.ZMod64.toNat_ofNat]
+  rw [HexModArithTheory.ZMod64.val_toZMod, Hex.ZMod64.toNat_ofNat]
   apply Int.ofNat.inj
   change ((Hex.ZPoly.intModNat z p % p : Nat) : ℤ) =
     (((z : ℤ) : ZMod p).val : ℤ)
@@ -458,19 +458,19 @@ end
 /-- Rationalizing executable integer coefficients commutes with Mathlib's
 coefficient map. -/
 theorem toPolynomial_toRatPoly (p : Hex.ZPoly) :
-    HexPolyMathlib.toPolynomial (Hex.ZPoly.toRatPoly p) =
+    HexPolyTheory.toPolynomial (Hex.ZPoly.toRatPoly p) =
       toPolyℚ p := by
   ext i
-  simp only [HexPolyMathlib.coeff_toPolynomial, Hex.ZPoly.coeff_toRatPoly,
+  simp only [HexPolyTheory.coeff_toPolynomial, Hex.ZPoly.coeff_toRatPoly,
     toPolyℚ, Polynomial.coeff_map, Int.coe_castRingHom]
 
 /-- The actual positive denominator-clearing adapter rescales the semantic
 polynomial by its returned positive integer factor. -/
 theorem toPolynomial_clearDenominators (p : Hex.DensePoly Rat) :
     (toPolynomial (Hex.ZPoly.clearDenominators p).2).map (Int.castRingHom Rat) =
-      Polynomial.C ((Hex.ZPoly.clearDenominators p).1 : Rat) * HexPolyMathlib.toPolynomial p := by
+      Polynomial.C ((Hex.ZPoly.clearDenominators p).1 : Rat) * HexPolyTheory.toPolynomial p := by
   change toPolyℚ (Hex.ZPoly.clearDenominators p).2 = _
   rw [← toPolynomial_toRatPoly, Hex.ZPoly.toRatPoly_clearDenominators,
-    HexPolyMathlib.toPolynomial_scale]
+    HexPolyTheory.toPolynomial_scale]
 
-end HexPolyZMathlib
+end HexPolyZTheory

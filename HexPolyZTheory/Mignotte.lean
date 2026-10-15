@@ -6,7 +6,7 @@ Authors: Kim Morrison
 
 module
 
-public import HexPolyZMathlib.PolynomialEquivalence
+public import HexPolyZTheory.PolynomialEquivalence
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import Mathlib.NumberTheory.MahlerMeasure
 
@@ -23,7 +23,7 @@ Mathlib.
 
 open scoped BigOperators
 
-namespace HexPolyZMathlib
+namespace HexPolyZTheory
 
 noncomputable section
 
@@ -293,4 +293,4 @@ theorem mignotte_cofactor_bound (g h : Polynomial ℤ) (j : ℕ) :
 
 end
 
-end HexPolyZMathlib
+end HexPolyZTheory
